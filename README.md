@@ -1,0 +1,122 @@
+# autoke-plugin
+
+[Autoke](https://autoke.ai/en) writes social posts in your brand's voice and publishes them to the channels you have connected. This plugin brings that into the AI agent you already use: draft a post, review it in the conversation, then publish it, schedule it or cancel it. It also reads your plan and credit balance and opens a Stripe page when you want to subscribe or buy credits.
+
+```text
+> Use Autoke to draft a Threads post about our new peach ade,
+  then schedule it for tomorrow at 9 a.m. Seoul time.
+```
+
+The package follows [Agent Plugins](https://agent-plugins.org) 1.0.0. It contains skills and the address of Autoke's tool server, and nothing that runs on your machine.
+
+## Install
+
+### Claude Code
+
+```sh
+claude plugin marketplace add yeomyeonggeori/autoke-plugin
+claude plugin install autoke@autoke
+```
+
+Claude Code asks for your Autoke API key and keeps it in your system credential store.
+
+### Codex
+
+```sh
+codex plugin marketplace add yeomyeonggeori/autoke-plugin
+codex plugin add autoke@autoke
+codex mcp add autoke --url https://mcp.autoke.ai/mcp --bearer-token-env-var AUTOKE_API_KEY
+```
+
+Set `AUTOKE_API_KEY` to your Autoke API key in your shell, from a secrets manager rather than a file you commit.
+
+### Claude on the web, desktop and mobile
+
+Add Autoke as a custom connector with **API key** as the sign-in method. The [connection guide](https://docs.autoke.ai/en/claude) walks through it. The connector gives you the tools without the skills in this package.
+
+### Other clients
+
+A client that reads Agent Plugins loads `plugin.json`, `skills/` and `mcp.json` from a checkout of this repository. In any other MCP client, add `https://mcp.autoke.ai/mcp` as a remote Streamable HTTP server that sends the header `Authorization: Bearer` followed by your key.
+
+If you added that server by hand before, remove the old entry, or every tool shows up twice.
+
+## Your API key
+
+1. Create an API key at [Autoke account › API keys](https://autoke.ai/en/account?api-key=claude). It is shown once.
+2. Enter it where your client keeps credentials, as shown under Install.
+
+Enter the key only there, never into a conversation. Autoke has no web page that takes a key, so do not type it into any page that asks, whatever its address. The key works until you delete it in your Autoke account.
+
+## Files on your computer
+
+In a client that can run commands on your machine, such as Claude Code or Codex, the agent can publish a photo or a video straight from a file. It asks Autoke for an upload address that takes that one file for 10 minutes, sends the file there with `curl`, and uses the address of the uploaded file in the post. Your API key is not part of that command. A photo is first prepared the way the Autoke app prepares it in the browser: the agent makes a JPEG copy that is 320 to 1440 pixels wide and under 8 MB, with black bars added when its shape is outside what Instagram accepts (4:5 to 1.91:1). Nothing is cut, and your original is not changed.
+
+Claude on the web and mobile cannot read your files, so there a file is given as a public address or uploaded in the Autoke app.
+
+## What it does
+
+| Skill | Use it to | Tools |
+| --- | --- | --- |
+| [`autoke-write`](skills/autoke-write/SKILL.md) | Draft posts, bios and images in a brand's voice | `generate_post`, `generate_bio`, `generate_image` |
+| [`autoke-publish`](skills/autoke-publish/SKILL.md) | Publish now, schedule, list what is scheduled, or cancel it | `post_now`, `schedule_post`, `list_scheduled_posts`, `cancel_scheduled_post` |
+| [`autoke-plan`](skills/autoke-plan/SKILL.md) | Plan a week or a campaign and schedule it in one pass | `generate_post`, `schedule_post`, `cancel_scheduled_post` |
+| [`autoke-billing`](skills/autoke-billing/SKILL.md) | See the plan and credit balance, get a payment link for a plan or a credit pack | `get_account`, `create_checkout_link` |
+| [`autoke-setup`](skills/autoke-setup/SKILL.md) | Connect, fix a failed call, see what needs the Autoke app | `get_account` |
+
+Platforms: X, Instagram, Threads, YouTube and TikTok. `generate_image` is not offered on the hosted server, so images are made in the Autoke app.
+
+| Action | Credits |
+| --- | --- |
+| Post draft, profile bio | 20 each |
+| Image | 300 |
+| Publish or schedule | 100 per platform |
+| Cancel a scheduled post | refunds 100 |
+| Check the account, list scheduled posts, make a payment link | none |
+
+See [pricing](https://autoke.ai/en/pricing) for current plans.
+
+## Paying
+
+The agent never pays for you. When you ask to subscribe or buy credits, it makes a Stripe Checkout page for your account and gives you the address. You open it, see the amount and pay there. The page closes after 60 minutes, and nothing is charged until you pay on it. The page does not show payment methods saved on your account.
+
+One charge can happen without a page: Auto Top-Up. If you turned it on in Autoke, credits spent through the agent count like any other spending, and Autoke charges your saved payment method for a credit pack when your balance falls below your threshold, at most 3 times a day and 10 times in 30 days. Turn it off on the billing page if you do not want that.
+
+Changing or cancelling a plan, changing the card and Auto Top-Up are not available to the agent on purpose. You do them on the [billing page](https://autoke.ai/en/billing), signed in.
+
+## What still needs the Autoke app
+
+These stay in [Autoke](https://autoke.ai/en): connecting a channel, changing or cancelling a plan, analytics and making videos. In a client that cannot run commands, uploading a file from your device also stays there, and media is sent by public address. The skills say so instead of guessing.
+
+## Safety
+
+- Publishing reaches your real accounts and cannot be undone from here. The agent shows the exact text, media, platforms, time and cost and waits for your yes. It skips the summary only when the words you typed in that request give all of them and tell it to publish. Keep your client's approval prompt for `post_now` and `schedule_post` on.
+- The plugin holds no credential and runs no code. [SECURITY.md](SECURITY.md) explains the model and how to report a problem.
+- Requests carry what you asked to send: text, media addresses and times. See the [privacy policy](https://autoke.ai/en/privacy-policy) and [terms of service](https://autoke.ai/en/terms-of-service).
+
+## Development
+
+```sh
+python3 -I -B -m unittest discover -s tests -v
+claude plugin validate .
+```
+
+The first command needs only Python 3.9 or later. It holds the package to the specification and to the promises in SECURITY.md. `plugin.json` is the source of truth, and `.claude-plugin/plugin.json` copies it for Claude Code, which reads its manifest from that folder.
+
+The manifests declare Agent Plugins 1.0.0, not 1.1.0. A client must reject a version it does not know, and 1.0.0 is the one every client above accepts today.
+
+## 한국어 안내
+
+[오토케](https://autoke.ai/ko)는 브랜드 말투로 SNS 글을 쓰고, 연결해 둔 채널에 올려 주는 서비스입니다. 이 플러그인을 설치하면 쓰던 AI 에이전트 대화창에서 글 초안을 만들고, 확인한 뒤 바로 올리거나 예약하고, 예약을 취소할 수 있습니다.
+
+- 설치: 위 **Install**의 명령 두 줄을 실행합니다. Claude 웹·앱은 [연결 안내](https://docs.autoke.ai/ko/claude)를 따릅니다.
+- API 키: [오토케 계정 › API 키](https://autoke.ai/ko/account?api-key=claude)에서 키를 만들고, 쓰는 앱의 설정에만 넣습니다. Claude Code는 플러그인을 설치할 때 묻고, Codex는 환경 변수로, Claude 앱은 커넥터 설정에 넣습니다. 대화창이나 웹 페이지에는 넣지 마세요.
+- 크레딧: 글 초안·프로필 소개 20, 이미지 300, 게시·예약은 플랫폼당 100이고 예약을 취소하면 100이 돌아옵니다. 잔액·요금제 확인과 예약 목록 조회에는 크레딧이 들지 않습니다.
+- 결제: 구독이나 크레딧 충전을 요청하면 에이전트가 Stripe 결제창 주소를 만들어 줍니다. 그 화면에서 금액을 보고 직접 결제하며, 결제창을 만드는 것만으로는 청구되지 않습니다. 다만 오토케에서 자동 충전을 켜 두었다면, 에이전트가 크레딧을 써서 잔액이 기준 아래로 내려갈 때 저장된 결제 수단으로 충전 결제가 일어납니다(하루 3회, 30일 10회까지). 결제창은 60분 뒤 닫힙니다. 구독 변경·해지와 자동 충전은 로그인한 [결제 화면](https://autoke.ai/ko/billing)에서 합니다.
+- 게시와 예약은 실제 채널에 올라가고 여기서 되돌릴 수 없습니다. 에이전트가 실행 전에 내용과 비용을 보여 주고 확인을 묻습니다(직접 입력한 요청에 내용·미디어·채널·시각을 모두 적고 올리라고 한 경우에만 바로 실행합니다).
+- 내 컴퓨터의 사진·영상: Claude Code·Codex처럼 명령을 실행할 수 있는 앱에서는 에이전트가 그 파일 하나만 10분 동안 올릴 수 있는 주소를 받아 파일을 올린 뒤 게시합니다. 이 과정에 API 키는 쓰이지 않습니다. 사진은 오토케 앱이 하듯 JPEG 사본으로 다듬어 올리고(너비 320~1440px, 인스타그램 비율을 벗어나면 검은 여백), 원본은 바꾸지 않습니다. Claude 웹·모바일에서는 공개 주소로 주거나 오토케에서 올립니다.
+- 채널 연결, 성과 분석, 영상 만들기는 [오토케](https://autoke.ai/ko)에서 합니다.
+- 문의: [오토케 카카오톡 채널](https://pf.kakao.com/_cWaJn)
+
+## License
+
+[Autoke Plugin License](LICENSE). You may install and use the plugin with Autoke. All other rights are reserved.

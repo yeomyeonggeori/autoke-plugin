@@ -1,0 +1,14 @@
+{
+  "name": "autoke",
+  "description": "Autoke's social publishing skills and tool server, published from the plugin's own repository.",
+  "owner": {
+    "name": "Yeomyeonggeori Inc.",
+    "url": "https://github.com/yeomyeonggeori"
+  },
+  "plugins": [
+    {
+      "name": "autoke",
+      "source": "./"
+    }
+  ]
+}
