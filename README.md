@@ -18,7 +18,7 @@ claude plugin marketplace add yeomyeonggeori/autoke-plugin
 claude plugin install autoke@autoke
 ```
 
-Claude Code asks for your Autoke API key and keeps it in your system credential store.
+Then, inside Claude Code, run `/plugin configure autoke@autoke` and enter your Autoke API key. Claude Code keeps it in your system credential store. Installing does not ask for the key by itself.
 
 ### Codex
 
@@ -42,7 +42,7 @@ If you added that server by hand before, remove the old entry, or every tool sho
 
 ## Your API key
 
-1. Create an API key at [Autoke account › API keys](https://autoke.ai/en/account?api-key=claude). It is shown once.
+1. Create an API key in your Autoke account: [for Claude Code](https://autoke.ai/en/account?api-key=claude-code), [for Codex](https://autoke.ai/en/account?api-key=codex) or [for a Claude connector](https://autoke.ai/en/account?api-key=claude). It is shown once.
 2. Enter it where your client keeps credentials, as shown under Install.
 
 Enter the key only there, never into a conversation. Autoke has no web page that takes a key, so do not type it into any page that asks, whatever its address. The key works until you delete it in your Autoke account.
@@ -109,7 +109,7 @@ The manifests declare Agent Plugins 1.0.0, not 1.1.0. A client must reject a ver
 [오토케](https://autoke.ai/ko)는 브랜드 말투로 SNS 글을 쓰고, 연결해 둔 채널에 올려 주는 서비스입니다. 이 플러그인을 설치하면 쓰던 AI 에이전트 대화창에서 글 초안을 만들고, 확인한 뒤 바로 올리거나 예약하고, 예약을 취소할 수 있습니다.
 
 - 설치: 위 **Install**의 명령 두 줄을 실행합니다. Claude 웹·앱은 [연결 안내](https://docs.autoke.ai/ko/claude)를 따릅니다.
-- API 키: [오토케 계정 › API 키](https://autoke.ai/ko/account?api-key=claude)에서 키를 만들고, 쓰는 앱의 설정에만 넣습니다. Claude Code는 플러그인을 설치할 때 묻고, Codex는 환경 변수로, Claude 앱은 커넥터 설정에 넣습니다. 대화창이나 웹 페이지에는 넣지 마세요.
+- API 키: 오토케 계정에서 쓰는 앱에 맞는 키를 만들고([Claude Code용](https://autoke.ai/ko/account?api-key=claude-code), [Codex용](https://autoke.ai/ko/account?api-key=codex), [Claude 커넥터용](https://autoke.ai/ko/account?api-key=claude)), 그 앱의 설정에만 넣습니다. Claude Code는 설치한 뒤 Claude Code 안에서 `/plugin configure autoke@autoke`를 실행해 넣고, Codex는 환경 변수로, Claude 앱은 커넥터 설정에 넣습니다. 대화창이나 웹 페이지에는 넣지 마세요.
 - 크레딧: 글 초안·프로필 소개 20, 이미지 300, 게시·예약은 플랫폼당 100이고 예약을 취소하면 100이 돌아옵니다. 잔액·요금제 확인과 예약 목록 조회에는 크레딧이 들지 않습니다.
 - 결제: 구독이나 크레딧 충전을 요청하면 에이전트가 Stripe 결제창 주소를 만들어 줍니다. 그 화면에서 금액을 보고 직접 결제하며, 결제창을 만드는 것만으로는 청구되지 않습니다. 다만 오토케에서 자동 충전을 켜 두었다면, 에이전트가 크레딧을 써서 잔액이 기준 아래로 내려갈 때 저장된 결제 수단으로 충전 결제가 일어납니다(하루 3회, 30일 10회까지). 결제창은 60분 뒤 닫힙니다. 구독 변경·해지와 자동 충전은 로그인한 [결제 화면](https://autoke.ai/ko/billing)에서 합니다.
 - 게시와 예약은 실제 채널에 올라가고 여기서 되돌릴 수 없습니다. 에이전트가 실행 전에 내용과 비용을 보여 주고 확인을 묻습니다(직접 입력한 요청에 내용·미디어·채널·시각을 모두 적고 올리라고 한 경우에만 바로 실행합니다).
