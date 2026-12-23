@@ -14,12 +14,12 @@ Autoke writes social posts in a brand's voice and publishes them to the channels
 
 The server takes the member's Autoke API key as a bearer token on every request. The key goes into the client's settings, where the client keeps it. There is no sign-in page.
 
-1. The user creates a key at [Autoke account › API keys](https://autoke.ai/en/account?api-key=claude). It is shown once.
+1. The user creates a key in their Autoke account, at the page for their client: [Claude Code](https://autoke.ai/en/account?api-key=claude-code), [Codex](https://autoke.ai/en/account?api-key=codex), or [a Claude connector](https://autoke.ai/en/account?api-key=claude). For another client, [Autoke account](https://autoke.ai/en/account), under Developer › API Keys. The key is shown once.
 2. The user gives the key to the client in the way that client provides:
 
 | Client | Where the key goes |
 | --- | --- |
-| Claude Code, with this plugin | The plugin's **Autoke API key** option. Claude Code asks for it when the plugin is installed and keeps it in the system credential store |
+| Claude Code, with this plugin | The plugin's **Autoke API key** option. Installing the plugin does not ask for it: the user runs `/plugin configure autoke@autoke` inside Claude Code and enters the key there. Claude Code keeps it in the system credential store |
 | Codex | An environment variable such as `AUTOKE_API_KEY`, then `codex mcp add autoke --url https://mcp.autoke.ai/mcp --bearer-token-env-var AUTOKE_API_KEY` |
 | Claude on the web, desktop or mobile | Settings > Connectors > add custom connector, with **API key** as the sign-in method |
 | Another MCP client | Its setting for an `Authorization: Bearer` header on this server |

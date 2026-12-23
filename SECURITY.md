@@ -16,7 +16,7 @@ In scope: the files in this repository, the tool server at `mcp.autoke.ai`, and 
 The package is manifests, Markdown and one icon, and it runs nothing by itself.
 
 - No program runs. There are no hooks, no local server, no scripts and no install step.
-- No credential is in the package. The Claude Code manifest declares one option, your Autoke API key, marked sensitive: Claude Code asks you for it, keeps it in the system credential store and sends it only as the `Authorization` header to the server below. Nothing else asks for a credential.
+- No credential is in the package. The Claude Code manifest declares one option, your Autoke API key, marked sensitive: you enter it in Claude Code's plugin settings (`/plugin configure autoke@autoke`), and Claude Code keeps it in the system credential store and sends it only as the `Authorization` header to the server below. Nothing else asks for a credential.
 - One network destination is declared: `https://mcp.autoke.ai/mcp`.
 - One skill has the agent run commands, for two purposes: to make a JPEG copy of a photo in a temporary folder, sized and padded the way the Autoke app does it, with an image tool already on your machine, and to send a file you named to an upload address at `autoke.ai` with `curl` when you ask to publish it. The address comes from the tool server, takes that one file for 10 minutes and carries no key. Your client shows you each command before it runs unless you turned that off.
 
