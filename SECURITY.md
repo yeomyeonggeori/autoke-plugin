@@ -20,6 +20,8 @@ The package is manifests, Markdown and one icon, and it runs nothing by itself.
 - One network destination is declared: `https://mcp.autoke.ai/mcp`.
 - One skill has the agent run commands, for two purposes: to make a JPEG copy of a photo in a temporary folder, sized and padded the way the Autoke app does it, with an image tool already on your machine, and to send a file you named to an upload address at `autoke.ai` with `curl` when you ask to publish it. The address comes from the tool server, takes that one file for 10 minutes and carries no key. Your client shows you each command before it runs unless you turned that off.
 
+The one-step installer in the README is separate from this package. It is a script served from `docs.autoke.ai`, and it runs only when you start it. It asks for your key in the terminal, checks the key with `autoke.ai`, and runs the install commands listed in the README. The key goes into Claude Code's credential store and, for Codex, into the `AUTOKE_API_KEY` environment variable (your shell profile on a Mac or Linux, your user environment on Windows). While it installs for Claude Code, the key is briefly an argument of the `claude` command, which other programs on your computer could read. To avoid that, run the commands yourself.
+
 The checks in [`tests/`](tests/test_package.py) fail the build if any of this changes: a `hooks.json`, a `stdio` server, a header in the portable server file, a second option or header in the Claude Code manifest, an option that is not marked sensitive, another host, an executable file, a credential pattern, a link outside a short list of hosts and paths, a skill that pre-approves tools or runs a command, raw HTML, a hidden comment or an invisible character in a document, a duplicate file left by a sync client, or a workflow that can write to the repository.
 
 ## How the key is used
@@ -31,7 +33,7 @@ Two things are kept, and neither is your key in readable form:
 - Cloudflare, which hosts the server, keeps request logs for a limited time. The `Authorization` header is redacted in them.
 - Until January 4, 2027 the server still holds the sign-in records of connections made before December 22, 2026, when it used a sign-in page. Those connections keep working until then, and the records are deleted after that date.
 
-You enter the key in your client's own settings, never in a conversation and never on a web page. Autoke has no page that takes a key, so a page that asks for one is not ours, whatever its address.
+You enter the key in your client's own settings or in the installer's terminal prompt, never in a conversation and never on a web page. Autoke has no page that takes a key, so a page that asks for one is not ours, whatever its address.
 
 Where the key is kept depends on the client: Claude Code's credential store, an environment variable you set for Codex, or Claude's connector settings.
 

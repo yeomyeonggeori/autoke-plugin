@@ -24,6 +24,8 @@ The server takes the member's Autoke API key as a bearer token on every request.
 | Claude on the web, desktop or mobile | Settings > Connectors > add custom connector, with **API key** as the sign-in method |
 | Another MCP client | Its setting for an `Authorization: Bearer` header on this server |
 
+The [connection guide](https://docs.autoke.ai/en/claude) also has an installer for Claude Code and Codex that asks for the key and does all of this. It suits a user who is new to a terminal. The user starts it, not you, because it asks for the key.
+
 3. The user does this themselves, in a settings screen or a terminal. Do not run a command that contains the key, and do not ask the user to tell you the key so that you can.
 
 When the key works, the tools answer. A wrong or deleted key makes the first tool call fail with a message that says so.
@@ -32,7 +34,7 @@ When the key works, the tools answer. A wrong or deleted key makes the first too
 
 - Never ask for an API key, and never ask the user to put one in a message, a file, a command or an environment variable for you.
 - If a key appears in the conversation anyway (it starts with `ak_live_`), do not use it, repeat it or store it. Say that it should be treated as exposed, and that deleting it in the [account page](https://autoke.ai/en/account), creating a new one and entering that in the client's setting fixes it.
-- The only place a key belongs is the client's own setting for this server. No web page takes an Autoke key: if a page asks for one, even at `mcp.autoke.ai`, the user must not enter it.
+- The only place a key belongs is the client's own setting for this server, or the terminal prompt of the installer in the connection guide. No web page takes an Autoke key: if a page asks for one, even at `mcp.autoke.ai`, the user must not enter it.
 
 ## What works here
 
