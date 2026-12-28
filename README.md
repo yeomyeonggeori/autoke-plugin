@@ -49,7 +49,22 @@ codex mcp login autoke
 
 ### Updating from 2.x
 
-Version 2 used an API key. Run the installer again, or update the plugin and run the sign-in command above. In Codex, first remove the server you added with the key: `codex mcp remove autoke`. Once you are signed in, you can delete the old key in your [Autoke account](https://autoke.ai/en/account).
+Version 2 used an API key. The simplest way is to run the installer again. To do it yourself:
+
+```sh
+claude plugin marketplace update autoke
+claude plugin update autoke@autoke
+claude mcp login plugin:autoke:autoke
+```
+
+```sh
+codex plugin marketplace upgrade autoke
+codex plugin add autoke@autoke
+codex mcp remove autoke
+codex mcp login autoke
+```
+
+`codex mcp remove autoke` removes the entry that used the key. While it is there, Codex keeps using the key. Once you are signed in, you can delete the old key in your [Autoke account](https://autoke.ai/en/account).
 
 ### Claude on the web, desktop and mobile
 
@@ -65,13 +80,13 @@ If you added that server by hand before, remove the old entry, or every tool sho
 
 The sign-in happens on a page at `autoke.ai` in your own browser. It shows the app that asks, what it will be able to do and which brands to allow. If it opens when you did not start a connection yourself, choose **Cancel**.
 
-To end a connection, choose **Disconnect** under **Connected apps** in your [Autoke account](https://autoke.ai/en/account). The app stops working at once. Removing the plugin alone can leave the connection listed there.
+To end a connection, choose **Disconnect** under **Connected apps** in your [Autoke account](https://autoke.ai/en/account). The app stops working at once. Removing the plugin alone can leave the connection listed there. Changing your Autoke password ends every connection.
 
 The sign-in page never asks for an API key, and the agent never needs your password or a key. Do not type either into a conversation.
 
 ## Files on your computer
 
-In a client that can run commands on your machine, such as Claude Code or Codex, the agent can publish a photo or a video straight from a file. It asks Autoke for an upload address that takes that one file for 10 minutes, sends the file there with `curl`, and uses the address of the uploaded file in the post. Your API key is not part of that command. A photo is first prepared the way the Autoke app prepares it in the browser: the agent makes a JPEG copy that is 320 to 1440 pixels wide and under 8 MB, with black bars added when its shape is outside what Instagram accepts (4:5 to 1.91:1). Nothing is cut, and your original is not changed.
+In a client that can run commands on your machine, such as Claude Code or Codex, the agent can publish a photo or a video straight from a file. It asks Autoke for an upload address that takes that one file for 10 minutes, sends the file there with `curl`, and uses the address of the uploaded file in the post. That command carries no credential. A photo is first prepared the way the Autoke app prepares it in the browser: the agent makes a JPEG copy that is 320 to 1440 pixels wide and under 8 MB, with black bars added when its shape is outside what Instagram accepts (4:5 to 1.91:1). Nothing is cut, and your original is not changed.
 
 Claude on the web and mobile cannot read your files, so there a file is given as a public address or uploaded in the Autoke app.
 
@@ -101,7 +116,7 @@ See [pricing](https://autoke.ai/en/pricing) for current plans.
 
 The agent never pays for you. When you ask to subscribe or buy credits, it makes a Stripe Checkout page for your account and gives you the address. You open it, see the amount and pay there. The page closes after 60 minutes, and nothing is charged until you pay on it. The page does not show payment methods saved on your account.
 
-One charge can happen without a page: Auto Top-Up. If you turned it on in Autoke, credits spent through the agent count like any other spending, and Autoke charges your saved payment method for a credit pack when your balance falls below your threshold, at most 3 times a day and 10 times in 30 days. Turn it off on the billing page if you do not want that.
+One charge can happen without a page: Auto Top-Up. If you turned it on in Autoke, your saved payment method is charged for a credit pack when the agent drafts a post or a bio while your balance is below your threshold, at most 3 times a day and 10 times in 30 days. Publishing and scheduling alone do not trigger it. Turn it off on the billing page if you do not want that.
 
 Changing or cancelling a plan, changing the card and Auto Top-Up are not available to the agent on purpose. You do them on the [billing page](https://autoke.ai/en/billing), signed in.
 
@@ -111,7 +126,7 @@ These stay in [Autoke](https://autoke.ai/en): connecting a channel, changing or 
 
 ## Safety
 
-- Publishing reaches your real accounts and cannot be undone from here. The agent shows the exact text, media, platforms, time and cost and waits for your yes. It skips the summary only when the words you typed in that request give all of them and tell it to publish. Keep your client's approval prompt for `post_now` and `schedule_post` on.
+- A published post reaches your real accounts and cannot be undone from here. A scheduled post can be cancelled until it publishes. The agent shows the exact text, media, platforms, time and cost and waits for your yes. It skips the summary only when the words you typed in that request give all of them and tell it to publish. Keep your client's approval prompt for `post_now` and `schedule_post` on.
 - The plugin holds no credential, asks for none and runs no code. [SECURITY.md](SECURITY.md) explains the model and how to report a problem.
 - Requests carry what you asked to send: text, media addresses and times. See the [privacy policy](https://autoke.ai/en/privacy-policy) and [terms of service](https://autoke.ai/en/terms-of-service).
 
@@ -136,10 +151,10 @@ The manifests declare Agent Plugins 1.0.0, not 1.1.0. A client must reject a ver
   - VS Code의 Claude Code: [VS Code에 설치하기](https://docs.autoke.ai/ko/install/vscode)로 설치한 뒤 대화창에 `/mcp`를 입력하고 autoke를 골라 로그인합니다.
 - 직접 설치: 위 **Install**의 Claude Code나 Codex 명령을 실행합니다. Claude 웹·앱은 [연결 안내](https://docs.autoke.ai/ko/claude)를 따릅니다.
 - 2.x에서 업데이트: 간편 설치를 한 번 더 실행하고 로그인합니다. 예전 API 키는 그 뒤에 지워도 됩니다.
-- 연결 끊기: [오토케 계정](https://autoke.ai/ko/account)의 **연결된 앱**에서 **연결 끊기**를 누르면 바로 끊깁니다. 직접 연결을 시작하지 않았는데 연결 화면이 열렸다면 **취소**를 누르세요.
+- 연결 끊기: [오토케 계정](https://autoke.ai/ko/account)의 **연결된 앱**에서 **연결 끊기**를 누르면 바로 끊깁니다. 플러그인만 지우면 그 목록에 연결이 남을 수 있습니다. 오토케 비밀번호를 바꿔도 모두 끊깁니다. 직접 연결을 시작하지 않았는데 연결 화면이 열렸다면 **취소**를 누르세요.
 - 크레딧: 글 초안·프로필 소개 20, 이미지 300, 게시·예약은 플랫폼당 100이고 예약을 취소하면 100이 돌아옵니다. 잔액·요금제 확인과 예약 목록 조회에는 크레딧이 들지 않습니다.
-- 결제: 구독이나 크레딧 충전을 요청하면 에이전트가 Stripe 결제창 주소를 만들어 줍니다. 그 화면에서 금액을 보고 직접 결제하며, 결제창을 만드는 것만으로는 청구되지 않습니다. 다만 오토케에서 자동 충전을 켜 두었다면, 에이전트가 크레딧을 써서 잔액이 기준 아래로 내려갈 때 저장된 결제 수단으로 충전 결제가 일어납니다(하루 3회, 30일 10회까지). 결제창은 60분 뒤 닫힙니다. 구독 변경·해지와 자동 충전은 로그인한 [결제 화면](https://autoke.ai/ko/billing)에서 합니다.
-- 게시와 예약은 실제 채널에 올라가고 여기서 되돌릴 수 없습니다. 에이전트가 실행 전에 내용과 비용을 보여 주고 확인을 묻습니다(직접 입력한 요청에 내용·미디어·채널·시각을 모두 적고 올리라고 한 경우에만 바로 실행합니다).
+- 결제: 구독이나 크레딧 충전을 요청하면 에이전트가 Stripe 결제창 주소를 만들어 줍니다. 그 화면에서 금액을 보고 직접 결제하며, 결제창을 만드는 것만으로는 청구되지 않습니다. 다만 오토케에서 자동 충전을 켜 두었다면, 에이전트가 글 초안이나 소개 문구를 만들 때 잔액이 기준보다 적으면 저장된 결제 수단으로 충전 결제가 일어납니다(하루 3회, 30일 10회까지). 게시와 예약만으로는 충전되지 않습니다. 결제창은 60분 뒤 닫힙니다. 구독 변경·해지와 자동 충전은 로그인한 [결제 화면](https://autoke.ai/ko/billing)에서 합니다.
+- 게시한 글은 실제 채널에 올라가고 여기서 되돌릴 수 없습니다. 예약은 게시되기 전까지 취소할 수 있습니다. 에이전트가 실행 전에 내용과 비용을 보여 주고 확인을 묻습니다(직접 입력한 요청에 내용·미디어·채널·시각을 모두 적고 올리라고 한 경우에만 바로 실행합니다).
 - 내 컴퓨터의 사진·영상: Claude Code·Codex처럼 명령을 실행할 수 있는 앱에서는 에이전트가 그 파일 하나만 10분 동안 올릴 수 있는 주소를 받아 파일을 올린 뒤 게시합니다. 이 과정에 API 키는 쓰이지 않습니다. 사진은 오토케 앱이 하듯 JPEG 사본으로 다듬어 올리고(너비 320~1440px, 인스타그램 비율을 벗어나면 검은 여백), 원본은 바꾸지 않습니다. Claude 웹·모바일에서는 공개 주소로 주거나 오토케에서 올립니다.
 - 채널 연결, 성과 분석, 영상 만들기는 [오토케](https://autoke.ai/ko)에서 합니다.
 - 문의: [오토케 카카오톡 채널](https://pf.kakao.com/_cWaJn)

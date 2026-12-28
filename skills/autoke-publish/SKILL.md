@@ -35,7 +35,7 @@ Rules for that approval:
 - `brands` gives each brand's `subuserID` and its channels. Use it to find the brand the user named and to see that every platform they asked for is connected. The main brand has a null `subuserID`, so leave the field out for it.
 - A channel with `needsReconnect` true will fail. Say so before sending, and that the user reconnects it in Autoke.
 - `credits.total` against the cost. If it is short, say so before sending instead of letting the call fail.
-- `purchases.autoTopUpEnabled`. When it is true, spending credits below the member's threshold makes Autoke charge their saved payment method for a credit pack. Say so before the first publish or schedule.
+- `purchases.autoTopUpEnabled`. When it is true, drafting a post or a bio while the balance is below the member's threshold makes Autoke charge their saved payment method for a credit pack. Publishing and scheduling do not. Say so before drafting.
 
 ## Tools
 
@@ -51,7 +51,7 @@ Fields shared by `post_now` and `schedule_post`:
 | `content` | The text. Required unless a video is sent |
 | `imageURLs` | Public image addresses |
 | `images` | `[{ "url": "...", "alt": "..." }]` when alt text matters. Takes precedence over `imageURLs` |
-| `videoURL` | A public video address |
+| `videoURL` | A public video address. TikTok takes only a video uploaded to Autoke |
 | `topic` | A Threads topic tag |
 | `subuserID` | The brand to publish as. Without it, the brand this connection is limited to is used, or the main account when it is not limited |
 | `promotableID` | Links the post record to a product or service |

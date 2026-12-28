@@ -77,7 +77,8 @@ Report the error text as it came back. Do not work around a failure by calling a
 ## Disconnect
 
 - **Disconnect** under **Connected apps** in the [account page](https://autoke.ai/en/account) ends a connection at once. Posts already scheduled stay scheduled.
-- Removing this plugin, or signing out in the client, stops this client. The connection can stay listed in the account page until it is ended there.
+- Signing out in Claude Code also ends the connection in Autoke. Signing out in Codex, or removing this plugin, stops the client, but the connection can stay listed in the account page until it is ended there.
+- Changing the Autoke password ends every connection made by signing in.
 - A client set up with an API key stops when that key is deleted in the account page.
 
 Help: [connection guide](https://docs.autoke.ai/en/claude) · [privacy policy](https://autoke.ai/en/privacy-policy) · [KakaoTalk channel](https://pf.kakao.com/_cWaJn)

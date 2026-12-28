@@ -10,7 +10,7 @@ metadata:
 
 The agent never pays. `create_checkout_link` makes a Stripe payment page, and the user opens it and pays there. Making the page charges nothing. Work in the user's language.
 
-One charge can happen without a page: when `purchases.autoTopUpEnabled` is true, spending credits below the member's threshold makes Autoke charge their saved payment method for a credit pack, at most 3 times a day. The member turned that on in Autoke. Say it before spending credits on such an account, and that it is turned off on `links.billing`.
+One charge can happen without a page: when `purchases.autoTopUpEnabled` is true, drafting a post or a bio while the balance is below the member's threshold makes Autoke charge their saved payment method for a credit pack, at most 3 times a day. Publishing and scheduling do not. The member turned that on in Autoke. Say it before drafting on such an account, and that it is turned off on `links.billing`.
 
 - Never ask for a card number, a CVC, a bank login or any other payment detail, and do not accept one if offered.
 - Never say a payment went through because the user said so. Check with `get_account`.
