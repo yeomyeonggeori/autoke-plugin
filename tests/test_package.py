@@ -38,15 +38,11 @@ MANIFEST_FIELDS = {
 }
 # What Claude Code's own manifest adds: where the server file is, and the
 # presentation and policy fields that 1.0.0 has no place for.
-# The one credential the package asks for, and only in Claude Code: the
-# member's Autoke API key, kept by the client and sent as the bearer token.
-CLAUDE_KEY_OPTION = "api_key"
 CLAUDE_FIELDS = {
     "mcpServers": {
         "autoke": {
             "type": "http",
             "url": "https://mcp.autoke.ai/mcp",
-            "headers": {"Authorization": "Bearer ${user_config." + CLAUDE_KEY_OPTION + "}"},
         }
     },
     "displayName": "Autoke",
@@ -326,14 +322,13 @@ class SecretTest(unittest.TestCase):
             for kind, pattern in SECRET_PATTERNS.items():
                 self.assertIsNone(pattern.search(text), f"{kind} in {path.relative_to(ROOT)}")
 
-    def test_the_claude_manifest_asks_only_for_the_api_key_and_marks_it_sensitive(self):
-        options = load(ROOT / ".claude-plugin" / "plugin.json")["userConfig"]
-        self.assertEqual(set(options), {CLAUDE_KEY_OPTION})
-        option = options[CLAUDE_KEY_OPTION]
-        self.assertIs(option["sensitive"], True)
-        self.assertIs(option["required"], True)
-        self.assertEqual(option["type"], "string")
-        self.assertNotIn("default", option)
+    def test_the_claude_manifest_asks_for_no_credential(self):
+        # Members sign in on autoke.ai. A header here would also stop Claude
+        # Code from starting that sign-in.
+        manifest = load(ROOT / ".claude-plugin" / "plugin.json")
+        self.assertNotIn("userConfig", manifest)
+        for server in manifest["mcpServers"].values():
+            self.assertEqual(set(server), {"type", "url"})
 
     def test_the_portable_server_file_carries_no_header(self):
         for server in load(ROOT / "mcp.json")["mcpServers"].values():
@@ -347,10 +342,10 @@ class ClientCatalogTest(unittest.TestCase):
 
     def test_the_claude_manifest_copies_every_portable_field(self):
         portable = {key: value for key, value in self.manifest.items() if key != "$schema"}
-        copied = {key: value for key, value in self.claude_manifest.items() if key not in CLAUDE_FIELDS and key != "userConfig"}
+        copied = {key: value for key, value in self.claude_manifest.items() if key not in CLAUDE_FIELDS}
         self.assertEqual(copied, portable)
 
-    def test_the_claude_manifest_adds_only_the_server_with_the_key_header_and_its_listing_fields(self):
+    def test_the_claude_manifest_adds_only_the_server_and_its_listing_fields(self):
         added = {key: value for key, value in self.claude_manifest.items() if key in CLAUDE_FIELDS}
         self.assertEqual(added, CLAUDE_FIELDS)
         # The server Claude Code connects to is the one the portable file declares.

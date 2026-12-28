@@ -10,7 +10,7 @@ metadata:
 
 The agent never pays. `create_checkout_link` makes a Stripe payment page, and the user opens it and pays there. Making the page charges nothing. Work in the user's language.
 
-One charge can happen without a page: when `purchases.autoTopUpEnabled` is true, spending credits below the member's threshold makes Autoke charge their saved payment method for a credit pack, at most 3 times a day. The member turned that on in Autoke. Say it before spending credits on such an account, and that it is turned off on `links.billing`.
+One charge can happen without a page: when `purchases.autoTopUpEnabled` is true, drafting a post or a bio while the balance is below the member's threshold makes Autoke charge their saved payment method for a credit pack, at most 3 times a day. Publishing and scheduling do not. The member turned that on in Autoke. Say it before drafting on such an account, and that it is turned off on `links.billing`.
 
 - Never ask for a card number, a CVC, a bank login or any other payment detail, and do not accept one if offered.
 - Never say a payment went through because the user said so. Check with `get_account`.
@@ -69,7 +69,7 @@ Call `get_account`. A plan shows in `plan.name`, and a pack adds to `credits.per
 | 409, a payment link cannot be made | No link is given for this account | The user signs in and pays on the billing page in the message. Do not try again |
 | 403, credit packs need an active subscription | Packs are sold to subscribers | Offer a plan instead |
 | 403, the account already includes a subscription | The plan is provided through a program, and nothing is sold during it | Nothing to buy. Say so |
-| 403, the key is limited to one brand or was issued to a connected app | This connection cannot start a payment | The user pays on `links.billing` |
+| 403, the connection is limited to one brand | This connection cannot start a payment | The user pays on `links.billing` |
 
 ## What only the billing page does
 
