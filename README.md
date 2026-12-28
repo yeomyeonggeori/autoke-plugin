@@ -57,7 +57,7 @@ Add `https://mcp.autoke.ai/mcp` as a custom connector, then sign in to Autoke an
 
 ### Other clients
 
-A client that reads Agent Plugins loads `plugin.json`, `skills/` and `mcp.json` from a checkout of this repository. Autoke accepts sign-in from Claude, Claude Code, Codex and ChatGPT. In any other MCP client, add `https://mcp.autoke.ai/mcp` as a remote Streamable HTTP server that sends the header `Authorization: Bearer` followed by an [API key](https://autoke.ai/en/account?api-key=other).
+A client that reads Agent Plugins loads `plugin.json`, `skills/` and `mcp.json` from a checkout of this repository. Signing in works from Claude, Claude Code and Codex. In any other MCP client, add `https://mcp.autoke.ai/mcp` as a remote Streamable HTTP server that sends the header `Authorization: Bearer` followed by an [API key](https://autoke.ai/en/account?api-key=other).
 
 If you added that server by hand before, remove the old entry, or every tool shows up twice.
 
