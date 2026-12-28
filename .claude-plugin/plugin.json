@@ -1,7 +1,7 @@
 {
   "name": "autoke",
   "displayName": "Autoke",
-  "version": "2.0.2",
+  "version": "3.0.0",
   "description": "Draft social posts and profile bios in your brand voice, publish, schedule or cancel them on the X, Instagram, Threads, YouTube and TikTok channels connected to your Autoke account, and check credits or pay for a plan through a Stripe page you open yourself.",
   "author": {
     "name": "Yeomyeonggeori Inc.",
@@ -27,19 +27,7 @@
   "mcpServers": {
     "autoke": {
       "type": "http",
-      "url": "https://mcp.autoke.ai/mcp",
-      "headers": {
-        "Authorization": "Bearer ${user_config.api_key}"
-      }
-    }
-  },
-  "userConfig": {
-    "api_key": {
-      "type": "string",
-      "title": "Autoke API key",
-      "description": "Create one at autoke.ai under Account > Developer > API Keys. It is kept in your system credential store and sent only to mcp.autoke.ai.",
-      "required": true,
-      "sensitive": true
+      "url": "https://mcp.autoke.ai/mcp"
     }
   }
 }

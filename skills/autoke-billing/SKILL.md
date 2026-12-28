@@ -69,7 +69,7 @@ Call `get_account`. A plan shows in `plan.name`, and a pack adds to `credits.per
 | 409, a payment link cannot be made | No link is given for this account | The user signs in and pays on the billing page in the message. Do not try again |
 | 403, credit packs need an active subscription | Packs are sold to subscribers | Offer a plan instead |
 | 403, the account already includes a subscription | The plan is provided through a program, and nothing is sold during it | Nothing to buy. Say so |
-| 403, the key is limited to one brand or was issued to a connected app | This connection cannot start a payment | The user pays on `links.billing` |
+| 403, the connection is limited to one brand | This connection cannot start a payment | The user pays on `links.billing` |
 
 ## What only the billing page does
 

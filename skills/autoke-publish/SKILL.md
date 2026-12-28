@@ -53,7 +53,7 @@ Fields shared by `post_now` and `schedule_post`:
 | `images` | `[{ "url": "...", "alt": "..." }]` when alt text matters. Takes precedence over `imageURLs` |
 | `videoURL` | A public video address |
 | `topic` | A Threads topic tag |
-| `subuserID` | The brand to publish as. Without it, the brand the API key belongs to is used, or the main account when the key has no brand |
+| `subuserID` | The brand to publish as. Without it, the brand this connection is limited to is used, or the main account when it is not limited |
 | `promotableID` | Links the post record to a product or service |
 | `youtube`, `tiktok` | Required option objects for those platforms |
 

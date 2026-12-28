@@ -11,9 +11,9 @@ The package follows [Agent Plugins](https://agent-plugins.org) 1.0.0. It contain
 
 ## Install
 
-### Enter only your key
+### In one step
 
-First create an [API key](https://autoke.ai/en/account?api-key=claude-code) and copy it. Claude Code or Codex must already be on your computer. The installer sets up the plugin for whichever it finds, asks for the key and connects it.
+You need no API key. Claude Code or Codex must already be on your computer. The installer sets up the plugin for whichever it finds and opens Autoke in your browser, where you sign in and choose **Connect**.
 
 - **Windows**: [download the installer](https://docs.autoke.ai/en/install/autoke-install.cmd) and double-click it. If "Windows protected your PC" appears, choose **More info**, then **Run anyway**. In PowerShell you can run this instead:
 
@@ -27,45 +27,47 @@ First create an [API key](https://autoke.ai/en/account?api-key=claude-code) and 
   curl -fsSL https://docs.autoke.ai/en/install/install.sh | sh
   ```
 
-- **Claude Code inside VS Code**: open the [VS Code install link](https://docs.autoke.ai/en/install/vscode), install, then enter the key.
+- **Claude Code inside VS Code**: open the [VS Code install link](https://docs.autoke.ai/en/install/vscode) and install. Then type `/mcp` in the chat, choose autoke and sign in.
 
-When it says "Done", close your terminal, Claude Code and Codex, then open them again. The installer is a script on Autoke's site, not part of this package. You can read it at [install.sh](https://docs.autoke.ai/en/install/install.sh) or [install.ps1](https://docs.autoke.ai/en/install/install.ps1) before you run it, or run the commands below yourself.
+When it says "Done", close Claude Code and Codex, then open them again. The installer is a script on Autoke's site, not part of this package. You can read it at [install.sh](https://docs.autoke.ai/en/install/install.sh) or [install.ps1](https://docs.autoke.ai/en/install/install.ps1) before you run it, or run the commands below yourself.
 
 ### Claude Code
 
 ```sh
 claude plugin marketplace add yeomyeonggeori/autoke-plugin
 claude plugin install autoke@autoke
+claude mcp login plugin:autoke:autoke
 ```
-
-Then, inside Claude Code, run `/plugin configure autoke@autoke` and enter your Autoke API key. Claude Code keeps it in your system credential store. Installing does not ask for the key by itself.
 
 ### Codex
 
 ```sh
 codex plugin marketplace add yeomyeonggeori/autoke-plugin
 codex plugin add autoke@autoke
-codex mcp add autoke --url https://mcp.autoke.ai/mcp --bearer-token-env-var AUTOKE_API_KEY
+codex mcp login autoke
 ```
 
-Set `AUTOKE_API_KEY` to your Autoke API key in your shell, from a secrets manager rather than a file you commit.
+### Updating from 2.x
+
+Version 2 used an API key. Run the installer again, or update the plugin and run the sign-in command above. In Codex, first remove the server you added with the key: `codex mcp remove autoke`. Once you are signed in, you can delete the old key in your [Autoke account](https://autoke.ai/en/account).
 
 ### Claude on the web, desktop and mobile
 
-Add Autoke as a custom connector with **API key** as the sign-in method. The [connection guide](https://docs.autoke.ai/en/claude) walks through it. The connector gives you the tools without the skills in this package.
+Add `https://mcp.autoke.ai/mcp` as a custom connector, then sign in to Autoke and approve. The [connection guide](https://docs.autoke.ai/en/claude) walks through it. The connector gives you the tools without the skills in this package.
 
 ### Other clients
 
-A client that reads Agent Plugins loads `plugin.json`, `skills/` and `mcp.json` from a checkout of this repository. In any other MCP client, add `https://mcp.autoke.ai/mcp` as a remote Streamable HTTP server that sends the header `Authorization: Bearer` followed by your key.
+A client that reads Agent Plugins loads `plugin.json`, `skills/` and `mcp.json` from a checkout of this repository. Autoke accepts sign-in from Claude, Claude Code, Codex and ChatGPT. In any other MCP client, add `https://mcp.autoke.ai/mcp` as a remote Streamable HTTP server that sends the header `Authorization: Bearer` followed by an [API key](https://autoke.ai/en/account?api-key=other).
 
 If you added that server by hand before, remove the old entry, or every tool shows up twice.
 
-## Your API key
+## Signing in
 
-1. Create an API key in your Autoke account: [for Claude Code](https://autoke.ai/en/account?api-key=claude-code), [for Codex](https://autoke.ai/en/account?api-key=codex) or [for a Claude connector](https://autoke.ai/en/account?api-key=claude). It is shown once.
-2. Enter it where your client keeps credentials, as shown under Install.
+The sign-in happens on a page at `autoke.ai` in your own browser. It shows the app that asks, what it will be able to do and which brands to allow. If it opens when you did not start a connection yourself, choose **Cancel**.
 
-Enter the key only there, never into a conversation. Autoke has no web page that takes a key, so do not type it into any page that asks, whatever its address. The key works until you delete it in your Autoke account.
+To end a connection, choose **Disconnect** under **Connected apps** in your [Autoke account](https://autoke.ai/en/account). The app stops working at once. Removing the plugin alone can leave the connection listed there.
+
+The sign-in page never asks for an API key, and the agent never needs your password or a key. Do not type either into a conversation.
 
 ## Files on your computer
 
@@ -110,7 +112,7 @@ These stay in [Autoke](https://autoke.ai/en): connecting a channel, changing or 
 ## Safety
 
 - Publishing reaches your real accounts and cannot be undone from here. The agent shows the exact text, media, platforms, time and cost and waits for your yes. It skips the summary only when the words you typed in that request give all of them and tell it to publish. Keep your client's approval prompt for `post_now` and `schedule_post` on.
-- The plugin holds no credential and runs no code. [SECURITY.md](SECURITY.md) explains the model and how to report a problem.
+- The plugin holds no credential, asks for none and runs no code. [SECURITY.md](SECURITY.md) explains the model and how to report a problem.
 - Requests carry what you asked to send: text, media addresses and times. See the [privacy policy](https://autoke.ai/en/privacy-policy) and [terms of service](https://autoke.ai/en/terms-of-service).
 
 ## Development
@@ -128,12 +130,13 @@ The manifests declare Agent Plugins 1.0.0, not 1.1.0. A client must reject a ver
 
 [오토케](https://autoke.ai/ko)는 브랜드 말투로 SNS 글을 쓰고, 연결해 둔 채널에 올려 주는 서비스입니다. 이 플러그인을 설치하면 쓰던 AI 에이전트 대화창에서 글 초안을 만들고, 확인한 뒤 바로 올리거나 예약하고, 예약을 취소할 수 있습니다.
 
-- 간편 설치: [API 키](https://autoke.ai/ko/account?api-key=claude-code)를 만들어 복사한 뒤 아래 방법 하나를 고르고, 물으면 키를 넣습니다. Claude Code나 Codex가 먼저 설치돼 있어야 합니다. "끝났습니다"가 나오면 터미널과 Claude Code, Codex를 닫았다가 새로 엽니다.
+- 간편 설치: API 키는 필요 없습니다. Claude Code나 Codex가 먼저 설치돼 있어야 합니다. 아래 방법 하나를 고르면 브라우저가 열리고, 오토케에 로그인해 **연결**을 누르면 됩니다. "끝났습니다"가 나오면 Claude Code와 Codex를 닫았다가 새로 엽니다.
   - Windows: [설치 파일](https://docs.autoke.ai/ko/install/autoke-install.cmd)을 받아 더블클릭합니다. 경고 창이 나오면 **추가 정보**, **실행**을 차례로 누릅니다. PowerShell에서는 `irm https://docs.autoke.ai/ko/install/install.ps1 | iex`를 실행해도 됩니다.
   - Mac·Linux: 터미널에서 `curl -fsSL https://docs.autoke.ai/ko/install/install.sh | sh`를 실행합니다.
-  - VS Code의 Claude Code: [VS Code에 설치하기](https://docs.autoke.ai/ko/install/vscode)를 엽니다.
+  - VS Code의 Claude Code: [VS Code에 설치하기](https://docs.autoke.ai/ko/install/vscode)로 설치한 뒤 대화창에 `/mcp`를 입력하고 autoke를 골라 로그인합니다.
 - 직접 설치: 위 **Install**의 Claude Code나 Codex 명령을 실행합니다. Claude 웹·앱은 [연결 안내](https://docs.autoke.ai/ko/claude)를 따릅니다.
-- API 키: 오토케 계정에서 쓰는 앱에 맞는 키를 만들고([Claude Code용](https://autoke.ai/ko/account?api-key=claude-code), [Codex용](https://autoke.ai/ko/account?api-key=codex), [Claude 커넥터용](https://autoke.ai/ko/account?api-key=claude)), 그 앱의 설정에만 넣습니다. 직접 설치했다면 Claude Code는 설치한 뒤 Claude Code 안에서 `/plugin configure autoke@autoke`를 실행해 넣고, Codex는 환경 변수로, Claude 앱은 커넥터 설정에 넣습니다. 대화창이나 웹 페이지에는 넣지 마세요.
+- 2.x에서 업데이트: 간편 설치를 한 번 더 실행하고 로그인합니다. 예전 API 키는 그 뒤에 지워도 됩니다.
+- 연결 끊기: [오토케 계정](https://autoke.ai/ko/account)의 **연결된 앱**에서 **연결 끊기**를 누르면 바로 끊깁니다. 직접 연결을 시작하지 않았는데 연결 화면이 열렸다면 **취소**를 누르세요.
 - 크레딧: 글 초안·프로필 소개 20, 이미지 300, 게시·예약은 플랫폼당 100이고 예약을 취소하면 100이 돌아옵니다. 잔액·요금제 확인과 예약 목록 조회에는 크레딧이 들지 않습니다.
 - 결제: 구독이나 크레딧 충전을 요청하면 에이전트가 Stripe 결제창 주소를 만들어 줍니다. 그 화면에서 금액을 보고 직접 결제하며, 결제창을 만드는 것만으로는 청구되지 않습니다. 다만 오토케에서 자동 충전을 켜 두었다면, 에이전트가 크레딧을 써서 잔액이 기준 아래로 내려갈 때 저장된 결제 수단으로 충전 결제가 일어납니다(하루 3회, 30일 10회까지). 결제창은 60분 뒤 닫힙니다. 구독 변경·해지와 자동 충전은 로그인한 [결제 화면](https://autoke.ai/ko/billing)에서 합니다.
 - 게시와 예약은 실제 채널에 올라가고 여기서 되돌릴 수 없습니다. 에이전트가 실행 전에 내용과 비용을 보여 주고 확인을 묻습니다(직접 입력한 요청에 내용·미디어·채널·시각을 모두 적고 올리라고 한 경우에만 바로 실행합니다).
